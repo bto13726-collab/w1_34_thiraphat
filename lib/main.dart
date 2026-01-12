@@ -174,6 +174,8 @@ class MyHomePage extends StatelessWidget {
   }
 }
 
+
+
 class SecondPage extends StatelessWidget {
   SecondPage({super.key});
 
@@ -185,54 +187,42 @@ class SecondPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
-            /// PROFILE + STATS
+            const SizedBox(height: 20),
+            /// 1. PROFILE + STATS
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Row(
                 children: [
-                  /// Profile image
-                  ClipOval(
-                    child: Image.network(
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtRw7t4JZmiG2qBqecR3eTamYlzfxJggF52Q&s",
-                      width: 80,
-                      height: 80,
-                      fit: BoxFit.cover,
+                  // Profile image
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.grey.shade200, width: 1),
+                    ),
+                    child: const CircleAvatar(
+                      radius: 45,
+                      backgroundImage: NetworkImage(
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtRw7t4JZmiG2qBqecR3eTamYlzfxJggF52Q&s",
+                      ),
                     ),
                   ),
 
                   const SizedBox(width: 20),
 
-                  /// Stats
+                  // Stats Section
                   Expanded(
-                    child: Row( mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        Column(
-                          children: const [
-                            Text("12",
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                            SizedBox(height: 6),
-                            Text("โพสต์", style: TextStyle(fontSize: 12)),
-                          ],
-                        ),
-                        Column(
-                          children: const [
-                            Text("16",
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                            SizedBox(height: 6),
-                            Text("ผู้ติดตาม", style: TextStyle(fontSize: 12)),
-                          ],
-                        ),
-                        Column(
-                          children: const [
-                            Text("5",
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                            SizedBox(height: 6),
-                            Text("กำลังติดตาม", style: TextStyle(fontSize: 12)),
-                          ],
-                        ),
+                        _buildStatColumn("5", "กำลังติดตาม"),
+                        _buildVerticalDivider(),
+                        _buildStatColumn("34", "ผู้ติดตาม"),
+                        _buildVerticalDivider(),
+                        _buildStatColumn("100", "ถูกใจและบันทึก"),
                       ],
                     ),
                   ),
@@ -240,47 +230,105 @@ class SecondPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
 
-            /// BIO
+            /// 2. NAME + VERIFIED BADGE
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    "Thiraphat Phansanit",
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                children: [
+                  Row(
+                    children: const [
+                      Text(
+                        "Thiraphat_239",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(width: 4),
+                      Icon(Icons.check_circle, color: Colors.blue, size: 20),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: const [
+                      Icon(Icons.music_note, size: 16, color: Colors.grey),
+                      Text(
+                        " Thiraphat34",
+                        style: TextStyle(color: Colors.grey, fontSize: 14),
+                      ),
+                      Icon(Icons.arrow_drop_down, color: Colors.grey),
+                    ],
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
 
-            /// BUTTON (เหลือแค่ Text)
-            const Text(
-              "ติดตาม",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+            /// 3. ACTION BUTTONS (ปุ่มสีเหลือง)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.yellow,
+                        foregroundColor: Colors.black,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        "ติดตาม",
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    padding: const EdgeInsets.all(10),
+                    child: const Icon(Icons.share_outlined, color: Colors.black),
+                  ),
+                ],
               ),
             ),
 
-            const SizedBox(height: 16),
-            /// GRID
+            const SizedBox(height: 20),
+
+            /// 4. GRID VIEW (2 Columns)
             Expanded(
               child: GridView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 1,
-                  mainAxisSpacing: 1,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                  childAspectRatio: 0.8, // ปรับอัตราส่วนให้เป็นแนวตั้งเหมือนในรูป
                 ),
                 itemCount: images.length,
                 itemBuilder: (context, index) {
-                  return Image.network(
-                    images[index],
-                    fit: BoxFit.cover,
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: Image.network(
+                      images[index],
+                      fit: BoxFit.cover,
+                      // จัดการกรณีโหลดรูปไม่ได้
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        color: Colors.grey.shade300,
+                        child: const Icon(Icons.pets, color: Colors.white, size: 50),
+                      ),
+                    ),
                   );
                 },
               ),
@@ -288,6 +336,33 @@ class SecondPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  /// Helper Widget สำหรับสร้างคอลัมน์ตัวเลขสถิติ
+  Widget _buildStatColumn(String value, String label) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+        ),
+      ],
+    );
+  }
+
+  /// เส้นแบ่งระหว่างสถิติ
+  Widget _buildVerticalDivider() {
+    return Container(
+      height: 30,
+      width: 1,
+      color: Colors.grey.shade300,
     );
   }
 }
